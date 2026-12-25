@@ -1,4 +1,5 @@
 
+
 stages:
   prepare:
     cmd: python src/data/prepare.py
@@ -7,3 +8,15 @@ stages:
       - data/raw
     outs:
       - data/processed
+
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/train
+      - data/processed/validation
+    outs:
+      - models/cropcare.keras
+    metrics:
+      - reports/metrics.json:
+          cache: false

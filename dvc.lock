@@ -18,3 +18,29 @@ stages:
       md5: 281e2ebbf0d863195fc7329d444671f1.dir
       size: 25545437
       nfiles: 1600
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/processed/train
+      hash: md5
+      md5: 4bed8e53de24fe92f6551067c5c8160e.dir
+      size: 17930818
+      nfiles: 1120
+    - path: data/processed/validation
+      hash: md5
+      md5: 622cb4511e10758b56a91faf92b65036.dir
+      size: 3796773
+      nfiles: 240
+    - path: src/models/train.py
+      hash: md5
+      md5: 2c5fb44af3f8b9dffc0f21c100e6088c
+      size: 2347
+    outs:
+    - path: models/cropcare.keras
+      hash: md5
+      md5: 894b060f647140a3a6724bb72fc17c5a
+      size: 88751613
+    - path: reports/metrics.json
+      hash: md5
+      md5: a458e9daafd88e7fa55b96230b88377f
+      size: 178
